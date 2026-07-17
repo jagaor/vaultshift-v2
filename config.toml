@@ -1,0 +1,22 @@
+# VaultShift configuration file
+# Define backup profiles and logging settings.
+
+[logging]
+# Path to the backup log file.
+log_file = "backup.log"
+# Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL.
+log_level = "INFO"
+
+[profiles]
+
+[profiles.home-daily]
+# Source directory to back up.
+source = "/home/user/Documents"
+# Destination directory for encrypted snapshots.
+destination = "/mnt/backup/vaultshift"
+# Age public key for encryption (recipient).
+age_recipient = "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac97"
+# Number of days to keep snapshots (older ones are pruned).
+retention_days = 30
+# Patterns to exclude from rsync (can be repeated).
+rsync_exclude = [".cache", "node_modules", "*.tmp"]
